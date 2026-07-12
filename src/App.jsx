@@ -1,17 +1,19 @@
-function App() {
-  return (
-    <main className="min-h-screen bg-slate-950 flex items-center justify-center">
-      <div className="text-center">
-        <h1 className="text-6xl font-bold text-white">
-          Portfolio
-        </h1>
+import { useState } from "react";
 
-        <p className="mt-4 text-slate-400">
-          by Muh. Syarif Fadhillah
-        </p>
-      </div>
-    </main>
+import MainLayout from "./layouts/MainLayout";
+import Landing from "./components/Landing/Landing";
+import Binder from "./components/Binder/Binder";
+
+export default function App() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <MainLayout>
+      {isOpen ? (
+        <Binder />
+      ) : (
+        <Landing onOpen={() => setIsOpen(true)} />
+      )}
+    </MainLayout>
   );
 }
-
-export default App;
